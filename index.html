@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, My Love</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Caveat:wght@400;500;600;700&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html { height: 100%; }
+    body { height: 100%; margin: 0; }
+
+    .page-wrapper {
+      font-family: 'DM Sans', sans-serif;
+      background: #1a0a0a;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      position: relative;
+      padding: 80px 20px 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(180, 60, 80, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(200, 100, 60, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(140, 40, 60, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .floating-heart {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      pointer-events: none;
+      font-size: 18px;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+      10% { opacity: 0.7; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(-500px) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    .title-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 3.5rem;
+      color: #f4c6c6;
+      line-height: 1.15;
+      animation: fadeInUp 1.2s ease-out;
+      position: relative;
+    }
+
+    .subtitle-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: #c9887a;
+      margin-top: 16px;
+      animation: fadeInUp 1.4s ease-out;
+      position: relative;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2rem;
+      color: #e8a8a0;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .note-card {
+      background: linear-gradient(135deg, rgba(80, 25, 30, 0.5), rgba(60, 20, 25, 0.4));
+      border: 1px solid rgba(200, 120, 100, 0.15);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInScale 0.8s ease-out both;
+    }
+
+    .note-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(180, 60, 60, 0.15);
+    }
+
+    .note-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+
+    .note-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: #e0c4b8;
+      line-height: 1.6;
+    }
+
+    .timeline-line {
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(200, 120, 100, 0.05), rgba(200, 120, 100, 0.4), rgba(200, 120, 100, 0.05));
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 20px 0;
+      animation: fadeInScale 0.8s ease-out both;
+    }
+
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      background: #c9706a;
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      top: 28px;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px rgba(200, 100, 90, 0.5);
+      z-index: 2;
+    }
+
+    .timeline-content {
+      width: 42%;
+      background: linear-gradient(135deg, rgba(80, 25, 30, 0.4), rgba(50, 18, 22, 0.5));
+      border: 1px solid rgba(200, 120, 100, 0.12);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .timeline-date-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c9706a;
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #f0ccc4;
+    }
+
+    .letter-section {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, rgba(70, 22, 28, 0.5), rgba(45, 15, 20, 0.6));
+      border: 1px solid rgba(200, 120, 100, 0.12);
+      border-radius: 20px;
+      padding: 48px 40px;
+      position: relative;
+      animation: fadeInScale 1s ease-out both;
+    }
+
+    .letter-section::before {
+      content: '"';
+      position: absolute;
+      top: 12px;
+      left: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      color: rgba(200, 120, 100, 0.12);
+      line-height: 1;
+    }
+
+    .letter-greeting {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: #e8a8a0;
+      margin-bottom: 24px;
+    }
+
+    .letter-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      color: #d4b0a6;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+
+    .letter-closing {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: #c9887a;
+      margin-top: 32px;
+      text-align: right;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #c9706a, transparent);
+      margin: 0 auto;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #f4c6c6;
+      border-radius: 50%;
+      animation: sparkle 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 0.8; transform: scale(1); }
+    }
+
+    .countdown-box {
+      background: linear-gradient(135deg, rgba(100, 30, 40, 0.6), rgba(80, 20, 30, 0.5));
+      border: 1px solid rgba(200, 120, 100, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      animation: fadeInScale 0.8s ease-out;
+    }
+
+    .countdown-item {
+      display: inline-block;
+      margin: 0 12px;
+      padding: 12px 16px;
+      background: rgba(60, 15, 20, 0.6);
+      border-radius: 8px;
+      min-width: 60px;
+    }
+
+    .countdown-number {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #f4c6c6;
+      display: block;
+    }
+
+    .countdown-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      color: #c9887a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .reason-card {
+      background: linear-gradient(135deg, rgba(90, 30, 35, 0.5), rgba(70, 20, 25, 0.4));
+      border: 1px solid rgba(200, 120, 100, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: fadeInScale 0.6s ease-out both;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(135deg, rgba(120, 40, 45, 0.6), rgba(90, 25, 30, 0.5));
+      box-shadow: 0 12px 30px rgba(200, 100, 80, 0.2);
+      border-color: rgba(200, 120, 100, 0.3);
+    }
+
+    .reason-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #c9706a, transparent);
+      transition: left 0.6s ease;
+    }
+
+    .reason-card:hover::before {
+      left: 100%;
+    }
+
+    .reason-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: rgba(200, 112, 106, 0.4);
+      position: absolute;
+      top: -8px;
+      right: 8px;
+    }
+
+    .reason-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: #e0c4b8;
+      position: relative;
+      z-index: 1;
+      line-height: 1.5;
+    }
+
+    .memories-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .memory-card {
+      background: linear-gradient(135deg, rgba(80, 25, 30, 0.4), rgba(60, 18, 22, 0.5));
+      border: 1px solid rgba(200, 120, 100, 0.12);
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      animation: fadeInScale 0.7s ease-out both;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(200, 112, 106, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .memory-card:hover {
+      transform: scale(1.05) translateY(-4px);
+      box-shadow: 0 16px 40px rgba(200, 100, 80, 0.2);
+      border-color: rgba(200, 120, 100, 0.25);
+    }
+
+    .memory-card:hover::before {
+      opacity: 1;
+    }
+
+    .memory-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: #f0ccc4;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gallery-section {
+      background: linear-gradient(135deg, rgba(80, 25, 30, 0.3), rgba(60, 18, 22, 0.4));
+      border: 2px dashed rgba(200, 120, 100, 0.2);
+      border-radius: 16px;
+      padding: 48px 32px;
+      text-align: center;
+      animation: fadeInScale 0.8s ease-out;
+    }
+
+    .gallery-placeholder {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .photo-placeholder {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, rgba(100, 30, 40, 0.3), rgba(80, 20, 30, 0.3));
+      border: 1px solid rgba(200, 120, 100, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(200, 120, 100, 0.4);
+      font-size: 2rem;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      object-fit: cover;
+      aspect-ratio: 1;
+    }
+
+    .friends-message-card {
+      background: linear-gradient(135deg, rgba(80, 25, 30, 0.4), rgba(60, 18, 22, 0.5));
+      border: 1px solid rgba(200, 120, 100, 0.12);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+      animation: fadeInScale 0.7s ease-out both;
+      position: relative;
+    }
+
+    .friend-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #f4c6c6;
+      margin-bottom: 8px;
+    }
+
+    .friend-message {
+      font-family: 'Caveat', cursive;
+      font-size: 1.05rem;
+      color: #d4b0a6;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .countdown-item { margin: 8px 6px; }
+      .gallery-placeholder { grid-template-columns: repeat(2, 1fr); }
+      .reasons-grid { grid-template-columns: 1fr; }
+      .memories-container { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .title-text { font-size: 2.4rem; }
+      .subtitle-text { font-size: 1.2rem; }
+      .section-title { font-size: 1.6rem; }
+      .timeline-line { left: 20px; }
+      .timeline-dot { left: 20px; }
+      .timeline-content { width: calc(100% - 56px); margin-left: 46px !important; margin-right: 0 !important; }
+      .letter-section { padding: 32px 24px; }
+      .hero-section { padding: 50px 16px 40px; }
+      
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="page-wrapper" id="app">
+   <!-- Floating Hearts -->
+   <div id="hearts-container" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div><!-- Hero Section -->
+   <section class="hero-section" id="hero">
+    <div style="position:relative;z-index:1;">
+     <div style="margin-bottom:20px;font-size:2.5rem;animation:fadeInUp 1s ease-out;">
+      🎂
+     </div>
+     <h1 class="title-text" id="mainTitle">Happy Birthday, My GIRL</h1>
+     <p class="subtitle-text" id="subtitleText">A little something from my heart to yours</p>
+     <div class="divider" style="margin-top:32px;"></div>
+    </div>
+   </section><!-- Love Notes Section -->
+   <section style="padding:40px 20px 60px;max-width:900px;margin:0 auto;position:relative;z-index:1;">
+    <h2 class="section-title"><i data-lucide="heart" style="display:inline;width:24px;height:24px;color:#c9706a;vertical-align:middle;margin-right:8px;"></i> Little Notes For You</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;" id="notesGrid">
+     <div class="note-card" style="animation-delay:0.1s;">
+      <div class="note-icon" style="background:rgba(200,100,90,0.15);">
+       💕
+      </div>
+      <p class="note-text" id="noteText1">“I don’t think I say this enough, but having you in my life has changed me in the best way possible. You’ve made me realize what it feels like to actually care about someone beyond just words. The way you understand me, the way you stay, the way you make even my worst days feel lighter… it means more than you’ll ever know. I’m really lucky to have you, and I hope I never give you a reason to doubt that.”</p>
+     </div>
+     <div class="note-card" style="animation-delay:0.3s;">
+      <div class="note-icon" style="background:rgba(200,140,90,0.15);">
+       🌙
+      </div>
+      <p class="note-text" id="noteText2"> “Sometimes I just sit and think about you… about your smile, your voice, the way you talk about things you love. And it’s crazy how one person can take up so much space in my mind without even trying. You’ve become such a natural part of my life that I can’t imagine my days without you anymore. You’re not just someone I love, you’re someone I feel at peace with.”</p>
+     </div>
+     <div class="note-card" style="animation-delay:0.5s;">
+      <div class="note-icon" style="background:rgba(180,100,120,0.15);">
+       ✨
+      </div>
+      <p class="note-text" id="noteText3">“No matter what happens, no matter how messy life gets or how busy things become, I want you to know that I’m here. Not just for the good days, but for the bad ones too. I’m not going anywhere. You’re not something temporary to me—you’re someone I want to grow with, understand better, and keep choosing every single day.”.</p>
+     </div>
+     <div class="note-card" style="animation-delay:0.7s;">
+      <div class="note-icon" style="background:rgba(160,90,100,0.15);">
+       🦋
+      </div>
+      <p class="note-text" id="noteText4">“I may not always be perfect, and I might not always say the right things, but one thing I’m always sure about is how much you mean to me. You’ve become such an important part of my life that losing you isn’t even something I want to imagine. I care about you more than I can properly express, and I hope you feel that in everything I do.”</p>
+     </div>
+    </div>
+   </section><!-- Countdown Timer -->
+   <section style="padding:40px 20px 60px;max-width:800px;margin:0 auto;position:relative;z-index:1;">
+    <h2 class="section-title"><i data-lucide="clock" style="display:inline;width:24px;height:24px;color:#c9706a;vertical-align:middle;margin-right:8px;"></i> Countdown to Our Next Moment</h2>
+    <div class="countdown-box" id="countdownBox">
+     <div class="countdown-item"><span class="countdown-number" id="daysCount">174</span>
+      <div class="countdown-label">
+       Days
+      </div>
+     </div>
+     <div class="countdown-item"><span class="countdown-number" id="hoursCount">0</span>
+      <div class="countdown-label">
+       Hours
+      </div>
+     </div>
+     <div class="countdown-item"><span class="countdown-number" id="minutesCount">0</span>
+      <div class="countdown-label">
+       Minutes
+      </div>
+     </div>
+     <div class="countdown-item"><span class="countdown-number" id="secondsCount">0</span>
+      <div class="countdown-label">
+       Seconds
+      </div>
+     </div>
+    </div>
+   </section><!-- Reasons I Love You -->
+   <section style="padding:40px 20px 60px;max-width:900px;margin:0 auto;position:relative;z-index:1;">
+    <h2 class="section-title"><i data-lucide="sparkles" style="display:inline;width:24px;height:24px;color:#c9706a;vertical-align:middle;margin-right:8px;"></i> Reasons I Love You</h2>
+    <div class="reasons-grid" id="reasonsGrid">
+     <div class="reason-card" style="animation-delay:0.1s;">
+      <div class="reason-number">
+       1
+      </div>
+      <p class="reason-text" id="reasonText1">For the way you care.</p>
+     </div>
+     <div class="reason-card" style="animation-delay:0.2s;">
+      <div class="reason-number">
+       2
+      </div>
+      <p class="reason-text" id="reasonText2">The way you laugh at my silly jokes</p>
+     </div>
+     <div class="reason-card" style="animation-delay:0.3s;">
+      <div class="reason-number">
+       3
+      </div>
+      <p class="reason-text" id="reasonText3">Your kindness and compassion</p>
+     </div>
+     <div class="reason-card" style="animation-delay:0.4s;">
+      <div class="reason-number">
+       4
+      </div>
+      <p class="reason-text" id="reasonText4">How you make me feel safe</p>
+     </div>
+     <div class="reason-card" style="animation-delay:0.5s;">
+      <div class="reason-number">
+       5
+      </div>
+      <p class="reason-text" id="reasonText5">Everything about you, really</p>
+     </div>
+    </div>
+  
+   </section><!-- Photo Gallery Placeholder -->
+   <section style="padding:40px 20px 60px;max-width:900px;margin:0 auto;position:relative;z-index:1;">
+    <h2 class="section-title"><i data-lucide="camera" style="display:inline;width:24px;height:24px;color:#c9706a;vertical-align:middle;margin-right:8px;"></i> Photo Gallery</h2>
+    <div class="gallery-section">
+     <p style="font-family:'Caveat',cursive;font-size:1.3rem;color:#c9887a;">Our Favorite Memories 📷</p>
+     <div class="gallery-placeholder">
+      <img src="photo1.jpg" alt="Memory 1" class="gallery-img">
+      <img src="photo2.jpg" alt="Memory 2" class="gallery-img">
+      <img src="photo3.jpg" alt="Memory 3" class="gallery-img">
+      <img src="photo4.jpg" alt="Memory 4" class="gallery-img">
+      <img src="photo5.jpg" alt="Memory 5" class="gallery-img">
+      <img src="photo6.jpg" alt="Memory 6" class="gallery-img">
+      <img src="photo7.jpg" alt="Memory 7" class="gallery-img">
+     </div>
+    </div>
+   </section><!-- Messages from Friends -->
+   <section style="padding:40px 20px 60px;max-width:800px;margin:0 auto;position:relative;z-index:1;">
+    <h2 class="section-title"><i data-lucide="users" style="display:inline;width:24px;height:24px;color:#c9706a;vertical-align:middle;margin-right:8px;"></i> Messages from Your Loved Ones</h2>
+    <div id="friendsMessagesContainer">
+     <div class="friends-message-card" style="animation-delay:0.1s;">
+      <p class="friend-name">From Ashrita 💌</p>
+      <p class="friend-message">Happy birthdayyy!! You’re honestly one of the best parts of my life at Ryan International surviving this school would be so much harder without you. From our random gossip sessions to laughing at the most random things in class, you make every day feel lighter and so much more fun. I’m really grateful for all the little moments we share at school, they mean more than you know  Stay the same kind, funny, amazing person you are, and I’m so glad I get to go through all of this with you. Love you loads, have the happiest birthday ever!!!!!✨</p>
+     </div>
+    </div>
+   </section><!-- Special Dates Timeline -->
+   <section style="padding:40px 20px 60px;max-width:800px;margin:0 auto;position:relative;z-index:1;">
+    <h2 class="section-title"><i data-lucide="calendar-heart" style="display:inline;width:24px;height:24px;color:#c9706a;vertical-align:middle;margin-right:8px;"></i> Our Special Dates</h2>
+    <div style="position:relative;padding:10px 0;" id="timelineContainer">
+     <div class="timeline-line"></div>
+     <div class="timeline-item" style="animation-delay:0.2s;">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content" style="margin-left:auto;margin-right:56%;">
+       <p class="timeline-date-text" id="date1Value">15th April, 2025</p>
+       <p class="timeline-title" id="date1Label">The Day We Met</p>
+      </div>
+     </div>
+     <div class="timeline-item" style="animation-delay:0.4s;">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content" style="margin-left:56%;">
+       <p class="timeline-date-text" id="date2Value">29th September, 2025</p>
+       <p class="timeline-title" id="date2Label">Begning of Our Journey</p>
+      </div>
+     </div>
+     <div class="timeline-item" style="animation-delay:0.6s;">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content" style="margin-left:auto;margin-right:56%;">
+       <p class="timeline-date-text" id="date3Value">16th December, 2025</p>
+       <p class="timeline-title" id="date3Label">The day we held our hands for first time </p>
+      </div>
+       <div class="timeline-item" style="animation-delay:0.6s;">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content" style="margin-left:auto;margin-left:56%;">
+       <p class="timeline-date-text" id="date4Value">20th January, 2025</p>
+       <p class="timeline-title" id="date4Label">The first quality time we had spent together</p>
+      </div>
+    </div>
+   </section><!-- Reassurance Letter -->lo
+   <section style="padding:40px 20px 80px;position:relative;z-index:1;">
+    <h2 class="section-title"><i data-lucide="scroll-text" style="display:inline;width:24px;height:24px;color:#c9706a;vertical-align:middle;margin-right:8px;"></i> A Letter For You</h2>
+    <div class="letter-section">
+     <p class="letter-greeting" id="letterGreeting">My Dearest Love,</p>
+     <p class="letter-body" id="letterBody">On your birthday, I want you to know something that I hope you never forget — you are enough. More than enough. You are everything. I know life gets overwhelming sometimes, and there are days when you doubt yourself. But I want you to see yourself through my eyes — a person so full of light, warmth, and beauty that it takes my breath away. I'm not going anywhere. Not when things are hard, not when the world feels heavy, not ever. You are my person, and I choose you — today, tomorrow, and every day that follows. Thank you for trusting me with your heart. I promise to hold it gently, always. Happy Birthday, my love. Here's to another year of us. 🤍</p>
+     <p class="letter-closing" id="letterClosing">Forever &amp; Always Yours ♾️</p>
+    </div>
+   </section><!-- Footer -->
+   <footer style="text-align:center;padding:20px;position:relative;z-index:1;">
+    <p style="font-family:'Caveat',cursive;font-size:1.3rem;color:#c9887a;">Made with all my love, just for you 💗</p>
+   </footer>
+  </div>
+  <script>
+    // Floating hearts
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      const hearts = ['♥', '♡', '❤', '💕'];
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = (80 + Math.random() * 20) + '%';
+        heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        heart.style.color = `rgba(200, ${80 + Math.random()*60}, ${80 + Math.random()*40}, 0.5)`;
+        container.appendChild(heart);
+      }
+    }
+    createHearts();
+
+    // SDK Setup
+    const defaultConfig = {
+      main_title: 'Happy Birthday, My Love',
+      subtitle: 'A little something from my heart to yours',
+      countdown_date: '2025-12-31',
+      note_1: 'Every moment with you feels like the universe conspired to make me the luckiest person alive. You are my favourite hello and my hardest goodbye.',
+      note_2: 'You make ordinary days feel extraordinary. Your laugh is my favourite sound, and your smile is my favourite sight in this entire world.',
+      note_3: 'Thank you for being my safe place, my biggest supporter, and the reason I believe in love stories. You make everything better just by being you.',
+      note_4: 'I fall in love with you a little more every single day. Even on the hard days, there\'s nowhere else I\'d rather be than right beside you.',
+      reason_1: 'Your smile brightens my darkest days',
+      reason_2: 'The way you laugh at my silly jokes',
+      reason_3: 'Your kindness and compassion',
+      reason_4: 'How you make me feel safe',
+      reason_5: 'Everything about you, really',
+      memory_1: '📸 That perfect sunset',
+      memory_2: '☕ Coffee mornings together',
+      memory_3: '🌍 Our adventure',
+      date_1_label: 'The Day We Met',
+      date_1_value: 'March 15, 2022',
+      date_2_label: 'Our First Date',
+      date_2_value: 'April 2, 2022',
+      date_3_label: 'When I Knew You Were The One',
+      date_3_value: 'June 20, 2022',
+      letter_greeting: 'My Dearest Love,',
+      letter_body: 'On your birthday, I want you to know something that I hope you never forget — you are enough. More than enough. You are everything.\n\nI know life gets overwhelming sometimes, and there are days when you doubt yourself. But I want you to see yourself through my eyes — a person so full of light, warmth, and beauty that it takes my breath away.\n\nI\'m not going anywhere. Not when things are hard, not when the world feels heavy, not ever. You are my person, and I choose you — today, tomorrow, and every day that follows.\n\nThank you for trusting me with your heart. I promise to hold it gently, always. Happy Birthday, my love. Here\'s to another year of us. 🤍',
+      letter_closing: 'Forever & Always Yours ♾️',
+      background_color: '#1a0a0a',
+      card_color: '#50191e',
+      text_color: '#e0c4b8',
+      accent_color: '#c9706a',
+      heading_color: '#f4c6c6',
+      font_family: 'Cormorant Garamond',
+      font_size: 16
+    };
+
+    function updateCountdown() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const countdownDate = new Date(config.countdown_date).getTime();
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
+
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('daysCount').textContent = days;
+        document.getElementById('hoursCount').textContent = hours;
+        document.getElementById('minutesCount').textContent = minutes;
+        document.getElementById('secondsCount').textContent = seconds;
+      }
+    }
+
+    function applyConfig(config) {
+      const g = (k) => config[k] || defaultConfig[k];
+
+      document.getElementById('mainTitle').textContent = g('main_title');
+      document.getElementById('subtitleText').textContent = g('subtitle');
+      document.getElementById('noteText1').textContent = g('note_1');
+      document.getElementById('noteText2').textContent = g('note_2');
+      document.getElementById('noteText3').textContent = g('note_3');
+      document.getElementById('noteText4').textContent = g('note_4');
+      document.getElementById('reasonText1').textContent = g('reason_1');
+      document.getElementById('reasonText2').textContent = g('reason_2');
+      document.getElementById('reasonText3').textContent = g('reason_3');
+      document.getElementById('reasonText4').textContent = g('reason_4');
+      document.getElementById('reasonText5').textContent = g('reason_5');
+      document.getElementById('memoryText1').textContent = g('memory_1');
+      document.getElementById('memoryText2').textContent = g('memory_2');
+      document.getElementById('memoryText3').textContent = g('memory_3');
+      document.getElementById('date1Label').textContent = g('date_1_label');
+      document.getElementById('date1Value').textContent = g('date_1_value');
+      document.getElementById('date2Label').textContent = g('date_2_label');
+      document.getElementById('date2Value').textContent = g('date_2_value');
+      document.getElementById('date3Label').textContent = g('date_3_label');
+      document.getElementById('date3Value').textContent = g('date_3_value');
+      document.getElementById('letterGreeting').textContent = g('letter_greeting');
+      document.getElementById('letterBody').textContent = g('letter_body');
+      document.getElementById('letterClosing').textContent = g('letter_closing');
+
+      updateCountdown();
+
+      // Colors
+      const bg = g('background_color');
+      const card = g('card_color');
+      const text = g('text_color');
+      const accent = g('accent_color');
+      const heading = g('heading_color');
+
+      document.querySelector('.page-wrapper').style.background = bg;
+      document.getElementById('mainTitle').style.color = heading;
+      document.getElementById('subtitleText').style.color = accent;
+
+      document.querySelectorAll('.section-title').forEach(el => el.style.color = heading);
+      document.querySelectorAll('.note-text').forEach(el => el.style.color = text);
+      document.querySelectorAll('.note-card').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${card}80, ${card}66)`;
+        el.style.borderColor = `${accent}26`;
+      });
+
+      document.querySelectorAll('.reason-text').forEach(el => el.style.color = text);
+      document.querySelectorAll('.reason-card').forEach(el => {
+        el.style.background = `linear-gradient(135deg, rgba(90, 30, 35, 0.5), rgba(70, 20, 25, 0.4))`;
+        el.style.borderColor = `${accent}1a`;
+      });
+
+      document.querySelectorAll('.memory-text').forEach(el => el.style.color = heading);
+      document.querySelectorAll('.memory-card').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${card}66, ${card}80)`;
+        el.style.borderColor = `${accent}1f`;
+      });
+
+      document.querySelectorAll('.friend-name').forEach(el => el.style.color = heading);
+      document.querySelectorAll('.friend-message').forEach(el => el.style.color = text);
+      document.querySelectorAll('.friends-message-card').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${card}66, ${card}99)`;
+        el.style.borderColor = `${accent}1f`;
+      });
+
+      document.querySelectorAll('.timeline-dot').forEach(el => {
+        el.style.background = accent;
+        el.style.boxShadow = `0 0 12px ${accent}80`;
+      });
+      document.querySelectorAll('.timeline-date-text').forEach(el => el.style.color = accent);
+      document.querySelectorAll('.timeline-title').forEach(el => el.style.color = heading);
+      document.querySelectorAll('.timeline-content').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${card}66, ${card}99)`;
+        el.style.borderColor = `${accent}1f`;
+      });
+
+      const ls = document.querySelector('.letter-section');
+      ls.style.background = `linear-gradient(145deg, ${card}80, ${card}99)`;
+      ls.style.borderColor = `${accent}1f`;
+      document.getElementById('letterGreeting').style.color = heading;
+      document.getElementById('letterBody').style.color = text;
+      document.getElementById('letterClosing').style.color = accent;
+
+      document.querySelector('.divider').style.background = `linear-gradient(to right, transparent, ${accent}, transparent)`;
+      document.querySelector('.timeline-line').style.background = `linear-gradient(to bottom, ${accent}0d, ${accent}66, ${accent}0d)`;
+
+      // Fonts
+      const customFont = g('font_family');
+      const headingStack = `${customFont}, 'Cormorant Garamond', serif`;
+      const bodyStack = `${customFont}, 'DM Sans', sans-serif`;
+
+      document.getElementById('mainTitle').style.fontFamily = headingStack;
+      document.querySelectorAll('.section-title').forEach(el => el.style.fontFamily = headingStack);
+      document.querySelectorAll('.timeline-title').forEach(el => el.style.fontFamily = headingStack);
+
+      // Font size
+      const base = g('font_size');
+      document.getElementById('mainTitle').style.fontSize = `${base * 2.2}px`;
+      document.getElementById('subtitleText').style.fontSize = `${base * 1.5}px`;
+      document.querySelectorAll('.section-title').forEach(el => el.style.fontSize = `${base * 1.6}px`);
+      document.querySelectorAll('.note-text').forEach(el => el.style.fontSize = `${base * 1.25}px`);
+      document.querySelectorAll('.reason-text').forEach(el => el.style.fontSize = `${base * 1.15}px`);
+      document.querySelectorAll('.memory-text').forEach(el => el.style.fontSize = `${base * 1.3}px`);
+      document.querySelectorAll('.friend-name').forEach(el => el.style.fontSize = `${base * 1.1}px`);
+      document.querySelectorAll('.friend-message').forEach(el => el.style.fontSize = `${base * 1.05}px`);
+      document.querySelectorAll('.timeline-title').forEach(el => el.style.fontSize = `${base * 1.3}px`);
+      document.querySelectorAll('.timeline-date-text').forEach(el => el.style.fontSize = `${base * 0.8}px`);
+      document.getElementById('letterGreeting').style.fontSize = `${base * 1.7}px`;
+      document.getElementById('letterBody').style.fontSize = `${base * 1.05}px`;
+      document.getElementById('letterClosing').style.fontSize = `${base * 1.5}px`;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => { applyConfig(config); },
+        mapToCapabilities: (config) => {
+          const g = (k) => config[k] || defaultConfig[k];
+          const mkColor = (key) => ({
+            get: () => g(key),
+            set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+          });
+          return {
+            recolorables: [
+              mkColor('background_color'),
+              mkColor('card_color'),
+              mkColor('text_color'),
+              mkColor('accent_color'),
+              mkColor('heading_color')
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => g('font_family'),
+              set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+            },
+            fontSizeable: {
+              get: () => g('font_size'),
+              set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+            }
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const g = (k) => config[k] || defaultConfig[k];
+          return new Map([
+            ['main_title', g('main_title')],
+            ['subtitle', g('subtitle')],
+            ['countdown_date', g('countdown_date')],
+            ['note_1', g('note_1')],
+            ['note_2', g('note_2')],
+            ['note_3', g('note_3')],
+            ['note_4', g('note_4')],
+            ['reason_1', g('reason_1')],
+            ['reason_2', g('reason_2')],
+            ['reason_3', g('reason_3')],
+            ['reason_4', g('reason_4')],
+            ['reason_5', g('reason_5')],
+            ['memory_1', g('memory_1')],
+            ['memory_2', g('memory_2')],
+            ['memory_3', g('memory_3')],
+            ['date_1_label', g('date_1_label')],
+            ['date_1_value', g('date_1_value')],
+            ['date_2_label', g('date_2_label')],
+            ['date_2_value', g('date_2_value')],
+            ['date_3_label', g('date_3_label')],
+            ['date_3_value', g('date_3_value')],
+            ['letter_greeting', g('letter_greeting')],
+            ['letter_body', g('letter_body')],
+            ['letter_closing', g('letter_closing')]
+          ]);
+        }
+      });
+    }
+
+    // Intersection observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0) scale(1)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.note-card, .timeline-item, .letter-section').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px) scale(0.95)';
+      el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      observer.observe(el);
+    });
+
+    // Update countdown every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dde436057633bd0',t:'MTc3Mzc3NDI2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
